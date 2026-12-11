@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>V.M.S & KhmerBites Food Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#" data-view="menu">V.M.S <span style="color: red;"> & </span><span>KhmerBites</span></a>
+    <nav class="nav-links" id="navLinks">
+      <button data-view="menu">Menu</button>
+      <button data-view="orders" id="navOrders" hidden>My Orders</button>
+      <button data-view="dashboard" id="navDashboard" hidden>Seller Dashboard</button>
+      <button data-view="deliveries" id="navDeliveries" hidden>Deliveries</button>
+      <button data-view="profile" id="navProfile" hidden>Profile</button>
+    </nav>
+    <div class="nav-right">
+      <div class="bell-wrap" id="bellWrap" hidden>
+        <button class="cart-btn" id="bellBtn" aria-label="Notifications">&#128276; <b id="bellCount" hidden>0</b></button>
+        <div class="notif-panel" id="notifPanel" hidden>
+          <div class="row-between notif-head"><b>Notifications</b><button class="link" id="markRead" type="button">Mark all read</button></div>
+          <div id="notifList"></div>
+        </div>
+      </div>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">Cart <b id="cartCount">0</b></button>
+      <button class="btn btn-light" id="loginBtn">Log in</button>
+      <button class="btn btn-accent" id="registerBtn">Sign up</button>
+      <button class="btn btn-light" id="logoutBtn" hidden>Log out</button>
+      <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- MENU -->
+    <section id="view-menu" class="view">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Hot food, at your door in 30 minutes.</h1>
+          <p>Order from local kitchens. Pick a dish, pay on delivery, and we handle the rest.</p>
+          <form id="searchForm" class="search">
+            <input id="searchInput" type="search" placeholder="Search for a dish, e.g. pizza" aria-label="Search food">
+            <button class="btn btn-accent" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+      <div class="container">
+        <div class="chips" id="chips"></div>
+        <div id="foodGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="view-orders" class="view container" hidden>
+      <h2>My Orders</h2>
+      <div id="ordersList"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" class="view container narrow" hidden>
+      <h2>My Profile</h2>
+      <form id="profileForm" class="card form">
+        <label>Email <input id="pEmail" disabled></label>
+        <label>Account type <input id="pRole" disabled></label>
+        <label>Name <input id="pName" required minlength="2" maxlength="100"></label>
+        <label>Phone <input id="pPhone" maxlength="30"></label>
+        <label>Delivery address <input id="pAddress" maxlength="255"></label>
+        <button class="btn btn-primary" type="submit">Save changes</button>
+      </form>
+    </section>
+
+    <!-- DRIVER DELIVERIES -->
+    <section id="view-deliveries" class="view container" hidden>
+      <h2>Available Deliveries</h2>
+      <div id="availableList"></div>
+      <h2 class="section-gap">My Deliveries</h2>
+      <div id="myDeliveries"></div>
+    </section>
+
+    <!-- SELLER DASHBOARD -->
+    <section id="view-dashboard" class="view container" hidden>
+      <div class="row-between">
+        <h2>My Food Listings</h2>
+        <button class="btn btn-primary" id="addFoodBtn">Add new food</button>
+      </div>
+      <div id="sellerList"></div>
+      <h2 class="section-gap">Customer Orders</h2>
+      <div id="sellerOrders"></div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div class="modal" id="authModal" hidden>
+    <div class="modal-box">
+      <button class="close" data-close aria-label="Close">&times;</button>
+      <h3 id="authTitle">Log in</h3>
+      <form id="authForm" class="form">
+        <div id="registerOnly" hidden>
+          <label>Name <input id="aName" maxlength="100"></label>
+          <label>I want to
+            <select id="aRole">
+              <option value="customer">Order food (customer)</option>
+              <option value="seller">Sell food (seller)</option>
+              <option value="driver">Deliver food (driver)</option>
+            </select>
+          </label>
+        </div>
+        <label>Email <input id="aEmail" type="email" required></label>
+        <label>Password <input id="aPassword" type="password" required minlength="6"></label>
+        <p class="error" id="authError" role="alert"></p>
+        <button class="btn btn-primary" type="submit" id="authSubmit">Log in</button>
+      </form>
+      <p class="switch">
+        <span id="authSwitchText">No account yet?</span>
+        <button class="link" id="authSwitch" type="button">Sign up</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- FOOD FORM MODAL (seller) -->
+  <div class="modal" id="foodModal" hidden>
+    <div class="modal-box">
+      <button class="close" data-close aria-label="Close">&times;</button>
+      <h3 id="foodModalTitle">Add food</h3>
+      <form id="foodForm" class="form">
+        <label>Name <input id="fName" required minlength="2" maxlength="100"></label>
+        <label>Category <select id="fCategory" required></select></label>
+        <label>Price ($) <input id="fPrice" type="number" step="0.01" min="0.01" required></label>
+        <label>Description <textarea id="fDesc" rows="3"></textarea></label>
+        <label>Food image (JPG, PNG or WEBP, max 2 MB)
+          <input id="fImage" type="file" accept="image/jpeg,image/png,image/webp">
+        </label>
+        <div class="img-preview" id="fPreview" hidden></div>
+        <label class="check"><input id="fAvailable" type="checkbox" checked> Available to order</label>
+        <p class="error" id="foodError" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Save</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <aside class="drawer" id="cartDrawer" hidden>
+    <div class="drawer-head">
+      <h3>Your cart</h3>
+      <button class="close" data-close aria-label="Close cart">&times;</button>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-foot" id="cartFoot">
+      <div class="row-between total"><span>Total</span><b id="cartTotal">$0.00</b></div>
+      <label>Delivery address <input id="cartAddress" placeholder="Street, building, city"></label>
+      <p class="error" id="cartError" role="alert"></p>
+      <button class="btn btn-primary full" id="checkoutBtn">Place order</button>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <div class="loading" id="loading" hidden><div class="spinner"></div></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
